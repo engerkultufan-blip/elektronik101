@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kapsamlı Elektronik El Kitabı</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Inter yazı tipi ve pürüzsüz kaydırma */
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Aktif kenar çubuğu bağlantısı için özel stil */
+        .active-link {
+            background-color: #4f46e5; /* indigo-600 */
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+        <!-- KENAR ÇUBUĞU / NAVİGASYON -->
+        <aside class="w-full md:w-72 bg-gray-800 text-white p-6 shadow-xl overflow-y-auto">
+            <h1 class="text-3xl font-bold mb-6 text-indigo-300">Elektronik 101</h1>
+            <nav>
+                <ul class="space-y-2">
+                    <!-- Navigasyon linkleri. 'this' parametresi tıklanan linki fonksiyona gönderir. -->
+                    <li><a href="#" onclick="showSection('giris', this)" class="nav-link active-link block py-2 px-4 rounded-lg hover:bg-gray-700 transition duration-200">Giriş: Elektronik Nedir?</a></li>
+                    <li><a href="#" onclick="showSection('temel-kavramlar', this)" class="nav-link block py-2 px-4 rounded-lg hover:bg-gray-700 transition duration-200">Temel Kavramlar (V, A, W)</a></li>
+                    <li><a href="#" onclick="showSection('kirchhoff-yasalari', this)" class="nav-link block py-2 px-4 rounded-lg hover:bg-gray-700 transition duration-200">Devre Analizi (Kirchhoff)</a></li>
+                    <li><a href="#" onclick="showSection('ac-dc', this)" class="nav-link block py-2 px-4 rounded-lg hover:bg-gray-700 transition duration-200">AC/DC ve Fazlar</a></li>
+                    <li><a href="#" onclick="showSection('elektromanyetizma', this)" class="nav-link block py-2 px-4 rounded-lg hover:bg-gray-700 transition duration-200">Elektromanyetizma</a></li>
+                    <li><a href="#" onclick="showSection('ileri-kavramlar', this)" class="nav-link block py-2 px-4 rounded-lg hover:bg-gray-700 transition duration-200">İleri Kavramlar (Empedans, Güç)</a></li>
+                    <li><a href="#" onclick="showSection('pasif-elemanlar', this)" class="nav-link block py-2 px-4 rounded-lg hover:bg-gray-700 transition duration-200">Pasif Bileşenler</a></li>
+                    <li><a href="#" onclick="showSection('aktif-elemanlar', this)" class="nav-link block py-2 px-4 rounded-lg hover:bg-gray-700 transition duration-200">Aktif Bileşenler</a></li>
+                    <li><a href="#" onclick="showSection('op-amp-sensor', this)" class="nav-link block py-2 px-4 rounded-lg hover:bg-gray-700 transition duration-200">Op-Amp ve Sensörler</a></li>
+                    <li><a href="#" onclick="showSection('dijital-elektronik', this)" class="nav-link block py-2 px-4 rounded-lg hover:bg-gray-700 transition duration-200">Dijital Elektronik & Mantık</a></li>
+                    <li><a href="#" onclick="showSection('guc-ve-makineler', this)" class="nav-link block py-2 px-4 rounded-lg hover:bg-gray-700 transition duration-200">Güç, Trafolar ve Motorlar</a></li>
+                    <li><a href="#" onclick="showSection('uygulama-pcb', this)" class="nav-link block py-2 px-4 rounded-lg hover:bg-gray-700 transition duration-200">Uygulama: Malzemeler ve PCB</a></li>
+                    <li><a href="#" onclick="showSection('pano-elemanlari', this)" class="nav-link block py-2 px-4 rounded-lg hover:bg-gray-700 transition duration-200">Pano Elemanları</a></li>
+                    <li><a href="#" onclick="showSection('guvenlik-olcum', this)" class="nav-link block py-2 px-4 rounded-lg hover:bg-gray-700 transition duration-200">Güvenlik ve Ölçü Aletleri</a></li>
+                    <li><a href="#" onclick="showSection('soru-cevap', this)" class="nav-link block py-2 px-4 rounded-lg hover:bg-gray-700 transition duration-200">Soru & Cevap: Günlük Örnekler</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- ANA İÇERİK ALANI -->
+        <main class="flex-1 p-8 md:p-12 overflow-y-auto">
+            
+            <!-- Her bölüm bir <section> içindedir. 'hidden' sınıfı ile gizlenir. -->
+            <section id="giris" class="content-section">
+                <h2 class="text-4xl font-bold text-indigo-700 mb-6">Giriş: Elektronik Nedir?</h2>
+                <div class="bg-white p-8 rounded-xl shadow-lg space-y-6">
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Elektronik, en basit tanımıyla, <strong>elektronların</strong> davranışını ve hareketini kontrol etme bilimi ve teknolojisidir. Elektronlar, atomların negatif yüklü parçacıklarıdır ve elektrik akımını oluşturan şeydir.
+                    </p>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Elektroniği, "elektrik" biliminden ayıran temel fark, elektronları sadece bir borudan akan su gibi (elektrik) değil, aynı zamanda o suyun akışını hassas bir şekilde yönlendiren, durduran, zayıflatan veya güçlendiren (elektronik) karmaşık vanalar ve sistemler olarak kullanmamızdır. Bu kontrolü sağlamak için <strong>aktif ve pasif bileşenleri</strong> (transistörler, diyotlar, dirençler vb.) kullanırız.
+                    </p>
+                    <div class="bg-indigo-50 p-6 rounded-lg border border-indigo-200">
+                        <h4 class="text-xl font-semibold text-indigo-800 mb-2">Temel Amaç</h4>
+                        <p class="text-gray-700">Elektroniğin temel amacı, bilgiyi (ses, görüntü, veri) işlemek, iletmek veya depolamak için elektrik akımını manipüle etmektir. Kullandığınız telefondan uzaydaki uydulara kadar her şey bu prensiple çalışır.</p>
+                    </div>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Bu el kitabında, bu kontrol mekanizmalarının nasıl çalıştığını, temel kavramlardan en karmaşık devrelere kadar adım adım keşfedeceğiz. Sol taraftaki menüden ilgilendiğiniz konuyu seçerek başlayabilirsiniz.
+                    </p>
+                </div>
+            </section>
+
+            <section id="temel-kavramlar" class="content-section hidden">
+                <h2 class="text-4xl font-bold text-indigo-700 mb-6">Temel Kavramlar (V, A, W)</h2>
+                <div class="bg-white p-8 rounded-xl shadow-lg space-y-6">
+                    <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                        Elektroniği anlamak için üç temel "büyüklüğü" anlamamız gerekir: Voltaj, Akım ve Güç. Bunları su tesisatına benzetebiliriz:
+                    </p>
+                    
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <!-- Voltaj Kartı -->
+                        <div class="bg-blue-50 p-6 rounded-lg border border-blue-200">
+                            <h3 class="text-2xl font-semibold text-blue-800 mb-3">Volt (V) - Voltaj</h3>
+                            <p class="text-gray-700"><strong>Gerilim veya Potansiyel Farkı</strong> demektir. Tesisattaki <strong>su basıncı</strong> gibidir. Suyun ne kadar "itildiğini" belirler. Bir pilin veya prizin "itme kuvvetidir".</p>
+                        </div>
+                        
+                        <!-- Akım Kartı -->
+                        <div class="bg-green-50 p-6 rounded-lg border border-green-200">
+                            <h3 class="text-2xl font-semibold text-green-800 mb-3">Amper (A) - Akım</h3>
+                            <p class="text-gray-700">Belirli bir noktadan saniyede geçen elektron (yük) miktarıdır. Tesisattaki <strong>borudan akan suyun miktarı (debisi)</strong> gibidir. Ne kadar çok elektron akarsa, akım o kadar yüksek olur.</p>
+                        </div>
+                        
+                        <!-- Güç Kartı -->
+                        <div class="bg-red-50 p-6 rounded-lg border border-red-200">
+                            <h3 class="text-2xl font-semibold text-red-800 mb-3">Watt (W) - Güç</h3>
+                            <p class="text-gray-700">Yapılan iştir. Basınç (Volt) ve akan suyun (Amper) birlikte yarattığı <strong>toplam kuvvettir</strong>. Bir su çarkını ne kadar hızlı döndürdüğüdür.
+                            <br><strong class="mt-2 block">Formül: Güç (P) = Voltaj (V) x Akım (I)</strong></p>
+                        </div>
+                    </div>
+
+                    <h3 class="text-2xl font-semibold text-gray-800 mt-8 mb-4">Ohm Kanunu ve Direnç (R)</h3>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        <strong>Direnç (Ohm - Ω)</strong>, bir malzemenin elektrik akımına karşı gösterdiği "zorluktur". Tesisattaki borunun "daralması" gibidir. Boru ne kadar daralırsa (direnç artarsa), aynı basınçla (Volt) daha az su (Amper) akar.
+                    </p>
+                    <div class="bg-yellow-50 p-6 rounded-lg border border-yellow-300 text-center">
+                        <h4 class="text-2xl font-semibold text-yellow-800">Ohm Kanunu</h4>
+                        <p class="text-xl font-mono text-gray-700 mt-2">V = I x R</p>
+                        <p class="text-gray-700 mt-1">(Voltaj = Akım x Direnç)</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="kirchhoff-yasalari" class="content-section hidden">
+                <h2 class="text-4xl font-bold text-indigo-700 mb-6">Devre Analizi: Kirchhoff Yasaları</h2>
+                <div class="bg-white p-8 rounded-xl shadow-lg space-y-6">
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Ohm Kanunu basit devreler için harikadır. Ancak devrede birden fazla güç kaynağı veya karmaşık bağlantılar (paralel ve seri karışık) olduğunda, devreyi "çözmek" için daha güçlü araçlara ihtiyaç duyarız. Bu araçlar <strong>Kirchhoff'un Devre Yasaları</strong>'dır.
+                    </p>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- KCL -->
+                        <div class="bg-blue-50 p-6 rounded-lg border border-blue-200">
+                            <h3 class="text-2xl font-semibold text-blue-800 mb-3">1. Kirchhoff'un Akım Yasası (KCL)</h3>
+                            <p class="text-gray-700 leading-relaxed"><strong>"Bir düğüm noktasına giren akımların toplamı, çıkan akımların toplamına eşittir."</strong></p>
+                            <p class="text-gray-700 leading-relaxed mt-2">
+                                <strong>Basitçe:</strong> Bir kavşakta suyun bölünmesi gibi düşünün. Kavşağa giren su miktarı, kavşaktan ayrılan kollardaki toplam su miktarına eşit olmalıdır. Elektronlar (akım) yolda kaybolmaz veya yoktan var olmaz.
+                            </p>
+                            <div class="mt-4 p-4 border rounded-lg bg-white text-center">
+                                <p class="text-lg font-mono text-gray-700">I<sub>giren1</sub> + I<sub>giren2</sub> = I<sub>çıkan1</sub> + I<sub>çıkan2</sub></p>
+                            </div>
+                        </div>
+                        
+                        <!-- KVL -->
+                        <div class="bg-green-50 p-6 rounded-lg border border-green-200">
+                            <h3 class="text-2xl font-semibold text-green-800 mb-3">2. Kirchhoff'un Voltaj Yasası (KVL)</h3>
+                            <p class="text-gray-700 leading-relaxed"><strong>"Kapalı bir devre gözü (çevrimi) etrafındaki tüm voltaj yükselmelerinin toplamı, tüm voltaj düşüşlerinin toplamına eşittir."</strong></p>
+                            <p class="text-gray-700 leading-relaxed mt-2">
+                                <strong>Basitçe:</strong> Bir pilin sağladığı "itme kuvveti" (enerji), o devreye bağlı alıcılar (direnç, lamba) tarafından "tüketilmelidir". Bir rollercoaster'da en tepeye çıktığınızdaki potansiyel enerji, turu bitirdiğinizde (başladığınız noktaya döndüğünüzde) tamamen harcanmış olmalıdır.
+                            </p>
+                            <div class="mt-4 p-4 border rounded-lg bg-white text-center">
+                                <p class="text-lg font-mono text-gray-700">V<sub>kaynak</sub> = V<sub>direnç1</sub> + V<sub>direnç2</sub></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="ac-dc" class="content-section hidden">
+                <h2 class="text-4xl font-bold text-indigo-700 mb-6">AC/DC, Fazlar ve Doğrultucular</h2>
+                <div class="bg-white p-8 rounded-xl shadow-lg space-y-6">
+                    
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Grafiklerde Sinyalleri Anlamak (Koordinat Sistemi)</h3>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        AC ve DC'yi anlamak için onları bir grafik üzerinde görmemiz gerekir. Bu grafiklerde yatay eksen (X ekseni) <strong>Zamanı</strong>, dikey eksen (Y ekseni) ise <strong>Voltajı (Gerilimi)</strong> gösterir. Bir sinyalin "şekli", voltajın zamana göre nasıl değiştiğini gösterir.
+                    </p>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- DC Kartı -->
+                        <div class="bg-gray-50 p-6 rounded-lg border">
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-3">DC (Direct Current) - Doğru Akım</h3>
+                            <p class="text-gray-700 leading-relaxed">Elektronların <strong>tek bir yönde</strong>, sürekli aktığı akım türüdür. Su borusunda suyun hep aynı yöne akması gibidir.
+                            <br>
+                            <strong>Kullanım Alanları:</strong> Piller, USB şarj cihazları, telefonlar, laptoplar, LED'ler. (Cihazların içindeki devreler hep DC ile çalışır).</p>
+                            
+                            <!-- DC Dalga Şekli SVG -->
+                            <div class="mt-4 p-4 border rounded-lg bg-white">
+                                <h4 class="font-semibold text-center text-gray-700 mb-2">DC Dalga Şekli</h4>
+                                <svg viewBox="0 0 100 50" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Eksenler -->
+                                    <path d="M 5 45 H 95" stroke="gray" stroke-width="0.5" /> <!-- X Ekseni (Zaman) -->
+                                    <path d="M 10 5 V 45" stroke="gray" stroke-width="0.5" /> <!-- Y Ekseni (Voltaj) -->
+                                    <text x="50" y="49" font-size="3" fill="gray" text-anchor="middle">Zaman</text>
+                                    <text x="7" y="25" font-size="3" fill="gray" text-anchor="end" dominant-baseline="middle" writing-mode="vertical-rl">Voltaj</text>
+                                    <text x="12" y="42" font-size="3" fill="gray">0V</text>
+                                    <!-- DC Sinyali (Düz Çizgi) -->
+                                    <path d="M 10 20 H 95" stroke="#3b82f6" stroke-width="1.5" />
+                                    <text x="12" y="19" font-size="3" fill="#3b82f6">+V</text>
+                                </svg>
+                            </div>
+
+                        </div>
+                        
+                        <!-- AC Kartı -->
+                        <div class="bg-gray-50 p-6 rounded-lg border">
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-3">AC (Alternating Current) - Alternatif Akım</h3>
+                            <p class="text-gray-700 leading-relaxed">Elektronların yönünün periyodik olarak (ileri-geri) değiştiği akım türüdür. Borudaki suyun sürekli ileri-geri sallanması gibidir.
+                            <br>
+                            <strong>Kullanım Alanları:</strong> Evlerimizdeki prizler, elektrik santralleri, elektriğin uzun mesafelere iletilmesi.</p>
+                            
+                            <!-- AC Dalga Şekli SVG -->
+                            <div class="mt-4 p-4 border rounded-lg bg-white">
+                                <h4 class="font-semibold text-center text-gray-700 mb-2">AC Dalga Şekli (Sinüs Dalgası)</h4>
+                                <svg viewBox="0 0 100 50" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Eksenler -->
+                                    <path d="M 5 25 H 95" stroke="gray" stroke-width="0.5" /> <!-- X Ekseni (Zaman) -->
+                                    <path d="M 10 5 V 45" stroke="gray" stroke-width="0.5" /> <!-- Y Ekseni (Voltaj) -->
+                                    <text x="50" y="49" font-size="3" fill="gray" text-anchor="middle">Zaman</text>
+                                    <text x="7" y="25" font-size="3" fill="gray" text-anchor="end" dominant-baseline="middle" writing-mode="vertical-rl">Voltaj</text>
+                                    <text x="12" y="24" font-size="3" fill="gray">0V</text>
+                                    <!-- AC Sinyali (Sinüs Dalgası) -->
+                                    <path d="M 10 25 C 20 5, 30 5, 40 25 S 50 45, 60 25 S 70 5, 80 25 S 90 45, 100 25" stroke="#ef4444" stroke-width="1.5" fill="none" transform="translate(-5, 0)"/>
+                                </svg>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <h3 class="text-2xl font-semibold text-gray-800 mt-8 mb-4">Neden AC Kullanıyoruz?</h3>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        AC akımın voltajı, <strong>trafolar</strong> (transformatörler) kullanılarak çok kolay bir şekilde yükseltilip alçaltılabilir. Elektriği santralden evinize taşırken, voltajı yüzbinlerce volta çıkarırız (bu sayede akım düşer ve kablolarda enerji kaybı azalır). Evinize gelince de bu voltajı tekrar 220V (Türkiye için) gibi güvenli seviyelere düşürürüz. DC ile bunu yapmak çok daha verimsiz ve zordur.
+                    </p>
+
+                    <h3 class="text-2xl font-semibold text-gray-800 mt-8 mb-4">Tek Faz (Single-Phase) vs. Üç Faz (3-Phase)</h3>
+                    <div class="space-y-4">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <strong>Tek Faz:</strong> Evlerimizdeki prizlerin çoğudur. Genellikle bir "Faz" (enerjili) ve bir "Nötr" telinden oluşur. Standart ev aletleri (TV, bilgisayar, lamba) için yeterlidir.
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg">
+                            <strong>Üç Faz (Trifaze):</strong> Sanayide, atölyelerde ve yüksek güç gerektiren yerlerde (örn: asansörler, büyük klimalar, ağır sanayi motorları) kullanılır. Birbiriyle 120 derece faz farkı olan üç adet AC sinyalinden oluşur. Bu, motorlara daha sürekli ve verimli güç sağlar, büyük motorların sarsıntısız kalkış yapmasını mümkün kılar.
+                        </div>
+                    </div>
+
+                    <h3 class="text-2xl font-semibold text-gray-800 mt-8 mb-4">Doğrultucular (Rectifiers): AC'den DC'ye Dönüşüm</h3>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Elektronik cihazlarımızın (telefon, PC) çalışması için DC akıma ihtiyacı vardır, ancak prizden AC alırız. <strong>Diyotları</strong> kullanarak AC'yi DC'ye çeviren devrelere <strong>Doğrultucu (Rectifier)</strong> denir.
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-6 mt-4">
+                        <!-- Yarım Dalga Doğrultucu -->
+                        <div class="bg-gray-50 p-6 rounded-lg border">
+                            <h4 class="text-xl font-semibold text-gray-700 mb-2">Yarım Dalga Doğrultucu (Half-Wave)</h4>
+                            <p class="text-gray-700">Tek bir diyot kullanır. AC sinyalinin sadece pozitif (veya sadece negatif) kısmının geçmesine izin verir. Diğer yarısını bloke eder. Verimli değildir ancak basittir.</p>
+                            <!-- Yarım Dalga SVG -->
+                            <div class="mt-4 p-4 border rounded-lg bg-white">
+                                <h5 class="font-semibold text-center text-gray-700 mb-2">Çıkış Dalga Şekli</h5>
+                                <svg viewBox="0 0 100 50" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M 5 25 H 95" stroke="gray" stroke-width="0.5" />
+                                    <path d="M 10 5 V 45" stroke="gray" stroke-width="0.5" />
+                                    <text x="12" y="24" font-size="3" fill="gray">0V</text>
+                                    <!-- Yarım Dalga Sinyali -->
+                                    <path d="M 10 25 C 20 5, 30 5, 40 25 L 40 25 M 40 25 L 60 25 M 60 25 C 70 5, 80 5, 90 25 L 90 25" stroke="#3b82f6" stroke-width="1.5" fill="none"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <!-- Tam Dalga Doğrultucu -->
+                        <div class="bg-gray-50 p-6 rounded-lg border">
+                            <h4 class="text-xl font-semibold text-gray-700 mb-2">Tam Dalga Doğrultucu (Full-Wave)</h4>
+                            <p class="text-gray-700">Genellikle 4 diyot (köprü diyot) kullanır. AC sinyalinin negatif kısmını da "ters çevirerek" pozitif tarafa aktarır. Enerjinin tamamını kullanır, çok daha verimlidir. Bu sinyal daha sonra kondansatörlerle "düzleştirilerek" saf DC'ye yakın bir hale getirilir.</p>
+                            <!-- Tam Dalga SVG -->
+                            <div class="mt-4 p-4 border rounded-lg bg-white">
+                                <h5 class="font-semibold text-center text-gray-700 mb-2">Çıkış Dalga Şekli</h5>
+                                <svg viewBox="0 0 100 50" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M 5 25 H 95" stroke="gray" stroke-width="0.5" />
+                                    <path d="M 10 5 V 45" stroke="gray" stroke-width="0.5" />
+                                    <text x="12" y="24" font-size="3" fill="gray">0V</text>
+                                    <!-- Tam Dalga Sinyali -->
+                                    <path d="M 10 25 C 20 5, 30 5, 40 25 C 50 5, 60 5, 70 25 C 80 5, 90 5, 100 25" stroke="#3b82f6" stroke-width="1.5" fill="none" transform="translate(-5, 0)"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="elektromanyetizma" class="content-section hidden">
+                <h2 class="text-4xl font-bold text-indigo-700 mb-6">Elektromanyetizma ve Kavramlar</h2>
+                <div class="bg-white p-8 rounded-xl shadow-lg space-y-6">
+
+                    <div class="bg-gray-50 p-6 rounded-lg border">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-3">Elektromotor Kuvveti (EMK)</h3>
+                        <p class="text-lg text-gray-700 leading-relaxed">
+                            Genellikle "voltaj" ile karıştırılsa da, EMK (birimi Volt'tur) daha çok bir <strong>enerji kaynağının</strong> (pil, jeneratör) "yaratabileceği" maksimum potansiyel farkıdır. Bir devreyi süren, elektronları harekete geçmeye "zorlayan" kuvvettir. Bir pilin üzerinde yazan 1.5V, o pilin EMK değeridir.
+                        </p>
+                    </div>
+
+                    <h3 class="text-2xl font-semibold text-gray-800 mt-8 mb-4">Frekans, Periyot, Gürültü ve Parazit</h3>
+                    
+                    <div class="bg-teal-50 p-6 rounded-lg border border-teal-200">
+                        <h4 class="text-xl font-semibold text-teal-800 mb-2">Frekans (Frequency) ve Periyot (Period)</h4>
+                        <p class="text-gray-700 mb-4">Bu iki kavram, AC sinyallerinin (ve tüm dalgaların) temelini oluşturur ve birbirinin tersidir.</p>
+                        <ul class="list-disc list-inside space-y-2 mb-4">
+                            <li><strong>Frekans (f):</strong> Sinyalin 1 saniyede kaç kez kendini <strong>tekrar ettiğini</strong> gösterir. Birimi <strong>Hertz (Hz)</strong>'dir. Türkiye şebekesi 50 Hz'dir, yani sinyal saniyede 50 kez tamamlanır.</li>
+                            <li><strong>Periyot (T):</strong> Sinyalin bir tam döngüsünü (örneğin, pozitif ve negatif tepenin tamamı) tamamlamasının ne kadar <strong>sürdüğünü</strong> gösterir. Birimi <strong>saniyedir (s)</strong>.</li>
+                        </ul>
+                        <div class="bg-white p-4 rounded-md text-center">
+                            <p class="text-lg font-mono text-gray-700">T = 1 / f    <span class="mx-4">|</span>    f = 1 / T</p>
+                            <p class="text-sm text-gray-600">(Örnek: 50 Hz'lik şebekenin periyodu T = 1/50 = 0.02 saniye, yani 20 milisaniyedir.)</p>
+                        </div>
+                        
+                        <!-- Frekans/Periyot/Genlik SVG -->
+                        <div class="mt-4 p-4 border rounded-lg bg-white">
+                            <h5 class="font-semibold text-center text-gray-700 mb-2">Dalga Şekli Parametreleri</h5>
+                            <svg viewBox="0 0 100 60" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Eksenler -->
+                                <path d="M 5 30 H 95" stroke="gray" stroke-width="0.5" /> <!-- X Ekseni (Zaman) -->
+                                <path d="M 10 5 V 55" stroke="gray" stroke-width="0.5" /> <!-- Y Ekseni (Voltaj) -->
+                                <text x="12" y="29" font-size="3" fill="gray">0V</text>
+                                <!-- AC Sinyali -->
+                                <path d="M 10 30 C 20 5, 30 5, 40 30 S 50 55, 60 30 S 70 5, 80 30 S 90 55, 100 30" stroke="#ef4444" stroke-width="1.5" fill="none" transform="translate(-5, 0)"/>
+                                
+                                <!-- Genlik (Amplitude) -->
+                                <path d="M 25 10 V 30" stroke="blue" stroke-width="1" stroke-dasharray="2 1"/>
+                                <text x="26" y="20" font-size="4" fill="blue">Genlik</text>
+                                <path d="M 25 10 h -1 v 0 h 2" stroke="blue" stroke-width="1"/>
+                                <path d="M 25 30 h -1 v 0 h 2" stroke="blue" stroke-width="1"/>
+
+                                <!-- Periyot (Period) -->
+                                <path d="M 15 40 H 65" stroke="green" stroke-width="1" stroke-dasharray="2 1"/>
+                                <text x="40" y="45" font-size="4" fill="green" text-anchor="middle">Periyot (T)</text>
+                                <path d="M 15 38 V 42" stroke="green" stroke-width="1"/>
+                                <path d="M 65 38 V 42" stroke="green" stroke-width="1"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6 mt-6">
+                        <div class="bg-gray-50 p-6 rounded-lg border">
+                            <h4 class="text-xl font-semibold text-gray-700 mb-2">Frekans Örnekleri</h4>
+                            <p class="text-gray-700">Frekans, sinyalin "sıklığıdır". (Detaylı açıklaması yukarıdadır).
+                            <br><strong>Düşük Frekans (örn: 50 Hz):</strong> Güç iletimi.
+                            <br><strong>Orta Frekans (örn: 20 Hz - 20,000 Hz):</strong> Duyabildiğimiz ses aralığı.
+                            <br><strong>Yüksek Frekans (örn: 99.0 MHz):</strong> Radyo (FM) yayınları.
+                            <br><strong>Çok Yüksek Frekans (örn: 3.0 GHz):</strong> Bilgisayar işlemcileri, Wi-Fi.</p>
+                        </div>
+                        <div class="bg-red-50 p-6 rounded-lg border border-red-200">
+                            <h4 class="text-xl font-semibold text-red-700 mb-2">Gürültü (Noise) ve Parazit (Interference)</h4>
+                            <p class="text-gray-700">Bunlar elektronik devrelerdeki "istenmeyen" sinyallerdir.
+                            <br><strong>Gürültü:</strong> Genellikle bileşenlerin kendi iç yapısından (termal hareket vb.) kaynaklanan rastgele, düşük seviyeli sinyallerdir.
+                            <br><strong>Parazit:</strong> Dışarıdan gelen istenmeyen sinyallerdir. Örneğin, bir hoparlör kablosunun yanından geçen yüksek güçlü bir kablonun ses sinyalini bozması (uğultu) veya telefonunuzun hoparlöre yakınken yaptığı "dıt-dıt" sesi.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="ileri-kavramlar" class="content-section hidden">
+                <h2 class="text-4xl font-bold text-indigo-700 mb-6">İleri Kavramlar (Empedans, Güç)</h2>
+                <div class="bg-white p-8 rounded-xl shadow-lg space-y-6">
+                    
+                    <div class="bg-yellow-50 p-6 rounded-lg border border-yellow-300">
+                        <h3 class="text-2xl font-semibold text-yellow-800 mb-3">Empedans (Z)</h3>
+                        <p class="text-lg text-gray-700 leading-relaxed">
+                            <strong>Direncin (R) AC devredeki karşılığıdır.</strong> Ancak "dirençten" daha fazlasıdır.
+                            <ul class="list-disc list-inside mt-4 space-y-2 text-gray-700">
+                                <li>DC devrede sadece direnç (R) vardır.</li>
+                                <li>AC devrede ise akımın yönü sürekli değiştiği için, kondansatörler ve bobinler de akıma karşı bir "zorluk" (reaktans) gösterir.</li>
+                                <li><strong>Empedans (Z)</strong>, bu normal direnç (R) ile bobin ve kondansatörün yarattığı reaktansın (X) birleşik toplamıdır. Frekansa bağlı olarak değişir ve Ohm (Ω) ile ölçülür.</li>
+                            </ul>
+                        </p>
+                    </div>
+
+                    <h3 class="text-2xl font-semibold text-gray-800 mt-8 mb-4">Güç Üçgeni: Aktif, Reaktif ve Görünür Güç</h3>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        DC devrede güç basittir: P = V x I (Watt). Ancak AC devrede bobin ve kondansatörler (motorlar, klimalar vb.) işleri karıştırır. Bu bileşenler, enerjinin bir kısmını "harcamaz", sadece manyetik alan veya elektrik alan olarak kısa süreliğine "depolar" ve sonra şebekeye geri "iade eder".
+                    </p>
+                    
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <!-- Aktif Güç -->
+                        <div class="bg-green-50 p-6 rounded-lg border border-green-200">
+                            <h4 class="text-xl font-semibold text-green-800 mb-2">1. Aktif Güç (P) - Watt (W)</h4>
+                            <p class="text-gray-700"><strong>Gerçekten iş yapan güçtür.</strong> Isıya (ısıtıcı), ışığa (lamba) veya harekete (motorun dönmesi) dönüşen güçtür. Faturalandırılan asıl güç budur.</p>
+                        </div>
+                        
+                        <!-- Reaktif Güç -->
+                        <div class="bg-blue-50 p-6 rounded-lg border border-blue-200">
+                            <h4 class="text-xl font-semibold text-blue-800 mb-2">2. Reaktif Güç (Q) - VAR</h4>
+                            <p class="text-gray-700"><strong>İş yapmayan, "depolanan" güçtür.</strong> Motorların çalışması için gereken manyetik alanı yaratmak için şebekeden çekilir ve sonra geri verilir. Şebekeyi "meşgul eder" ama fatura edilmez (belli bir sınıra kadar).</p>
+                        </div>
+                        
+                        <!-- Görünür Güç -->
+                        <div class="bg-red-50 p-6 rounded-lg border border-red-200">
+                            <h4 class="text-xl font-semibold text-red-800 mb-2">3. Görünür Güç (S) - Volt-Amper (VA)</h4>
+                            <p class="text-gray-700"><strong>Şebekeden çekilen toplam güçtür.</strong> Aktif ve Reaktif gücün vektörel toplamıdır. Trafoların, jeneratörlerin ve kabloların kapasitesi bu güce göre (kVA veya VA) belirlenir. (S² = P² + Q²)</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="pasif-elemanlar" class="content-section hidden">
+                <h2 class="text-4xl font-bold text-indigo-700 mb-6">Pasif Bileşenler</h2>
+                <div class="bg-white p-8 rounded-xl shadow-lg space-y-6">
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Pasif bileşenler, bir devreye <strong>enerji katamayan</strong> veya sinyali "güçlendiremeyen" elemanlardır. Sadece aldıkları enerjiyi tüketir (direnç), depolar (kondansatör) veya içinden geçirirler (bobin). Devrenin temel yapı taşlarıdır.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <!-- Direnç -->
+                        <div class="bg-gray-50 p-6 rounded-lg border">
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-3">Direnç (Resistor - R)</h3>
+                            <p class="text-gray-700">Elektrik akımına karşı zorluk göstererek akımı sınırlar. Ohm Kanunu (V=IR) sayesinde devredeki akımı veya voltajı ayarlamak için kullanılır (örn: bir LED'in çok fazla akım çekip yanmasını engellemek). Enerjiyi ısı olarak harcar.</p>
+                        </div>
+                        
+                        <!-- Kondansatör -->
+                        <div class="bg-gray-50 p-6 rounded-lg border">
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-3">Kondansatör (Capacitor - C)</h3>
+                            <p class="text-gray-700">Elektrik enerjisini kısa süreliğine <strong>elektrik alan</strong> olarak depolayan bileşendir. İki iletken plaka ve arasındaki yalıtkandan (dielektrik) oluşur.
+                            <br><strong>Görevleri:</strong> DC akımı bloke ederken AC akımı geçirir, voltaj dalgalanmalarını süzer (filtreleme yapar), zamanlama devrelerinde kullanılır.</p>
+                        </div>
+                        
+                        <!-- Bobin -->
+                        <div class="bg-gray-50 p-6 rounded-lg border">
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-3">Bobin (Inductor - L)</h3>
+                            <p class="text-gray-700">Elektrik enerjisini kısa süreliğine <strong>manyetik alan</strong> olarak depolayan bileşendir. Genellikle bir telin sarılmasıyla elde edilir.
+                            <br><strong>Görevleri:</strong> AC akıma zorluk gösterirken DC akımı kolayca geçirir (kondansatörün tersi), filtre devrelerinde ve güç kaynaklarında (enerji depolama) kullanılır.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="aktif-elemanlar" class="content-section hidden">
+                <h2 class="text-4xl font-bold text-indigo-700 mb-6">Aktif Bileşenler</h2>
+                <div class="bg-white p-8 rounded-xl shadow-lg space-y-6">
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Aktif bileşenler, bir devreye <strong>enerji katabilen</strong>, genellikle dış bir güç kaynağına ihtiyaç duyan ve sinyali <strong>güçlendirebilen (amplify)</strong> veya kontrol edebilen elemanlardır. Elektroniğin "beyni" ve "kasları" gibidirler. Genellikle yarı iletken malzemelerden (Silisyum vb.) yapılırlar.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <!-- Diyot -->
+                        <div class="bg-blue-50 p-6 rounded-lg border border-blue-200">
+                            <h3 class="text-2xl font-semibold text-blue-800 mb-3">Diyot (Diode)</h3>
+                            <p class="text-gray-700">Akımın yalnızca <strong>tek bir yönde</strong> akmasına izin veren bir "elektronik çekvalf" gibidir. Ters yönden gelen akımı bloke eder.
+                            <br><strong>Görevleri:</strong> AC akımı DC akıma dönüştürmek (doğrultmaç), devreleri ters voltaja karşı korumak. LED'ler (Işık Yayan Diyot) de özel bir diyot türüdür.</p>
+                        </div>
+                        
+                        <!-- Transistör -->
+                        <div class="bg-green-50 p-6 rounded-lg border border-green-200">
+                            <h3 class="text-2xl font-semibold text-green-800 mb-3">Transistör (Transistor)</h3>
+                            <p class="text-gray-700">Muhtemelen en önemli elektronik buluştur. İki temel görevi vardır:
+                            <br>1. <strong>Anahtarlama (Switching):</strong> Çok küçük bir akım/voltaj ile (beyz/gate ucu) çok büyük bir akımı (kollektör/drain ucu) açıp kapatabilir. Bilgisayarlardaki 0 ve 1'ler bu şekilde oluşur.
+                            <br>2. <strong>Yükseltme (Amplification):</strong> Küçük bir sinyali (örn: mikrofon sinyali) alıp, onu çok daha güçlü bir sinyale (örn: hoparlör sinyali) dönüştürebilir.</p>
+                        </div>
+                        
+                        <!-- Entegre Devre -->
+                        <div class="bg-indigo-50 p-6 rounded-lg border border-indigo-200">
+                            <h3 class="text-2xl font-semibold text-indigo-800 mb-3">Entegre Devre (IC - Chip)</h3>
+                            <p class="text-gray-700">"Çip" olarak da bilinir. Milyonlarca (hatta milyarlarca) transistör, direnç ve kondansatörün tek bir küçük silisyum yonga üzerine yerleştirilmiş halidir. Bilgisayar işlemcileri (CPU), hafıza (RAM) veya op-amp'ler (işlemsel yükselteçler) birer entegre devredir.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="op-amp-sensor" class="content-section hidden">
+                <h2 class="text-4xl font-bold text-indigo-700 mb-6">Op-Amp ve Sensörler</h2>
+                <div class="bg-white p-8 rounded-xl shadow-lg space-y-6">
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Elektronik cihazların "akıllı" olmasını sağlayan iki önemli yapı taşı, sinyalleri işleyen Op-Amp'lar ve dünyayı algılayan Sensörlerdir.
+                    </p>
+
+                    <div class="bg-indigo-50 p-6 rounded-lg border border-indigo-200">
+                        <h3 class="text-2xl font-semibold text-indigo-800 mb-3">İşlemsel Yükselteç (Op-Amp)</h3>
+                        <p class="text-lg text-gray-700 leading-relaxed">
+                            Bir entegre devrenin (IC) en temel ve çok yönlü olanıdır. Genellikle üçgen şeklinde sembolize edilir. İki girişi (Eviren [-] ve Evirmeyen [+]) ve bir çıkışı vardır.
+                        </p>
+                        <p class="text-lg text-gray-700 leading-relaxed mt-4">
+                            <strong>Temel Görevi:</strong> İki giriş arasındaki <strong>voltaj farkını</strong> algılayıp, bu farkı <strong>binlerce kat güçlendirerek</strong> çıkışa vermektir.
+                        </p>
+                        <p class="text-lg text-gray-700 leading-relaxed mt-4">
+                            <strong>Kullanım Alanları:</strong>
+                            <ul class="list-disc list-inside mt-2 space-y-1 text-gray-700">
+                                <li><strong>Yükselteç:</strong> Zayıf bir mikrofon sinyalini güçlü bir ses sinyaline dönüştürmek.</li>
+                                <li><strong>Filtre:</strong> Sesteki istenmeyen parazitleri (tiz veya basları) filtrelemek.</li>
+                                <li><strong>Karşılaştırıcı:</strong> Bir voltajın diğerinden büyük mü küçük mü olduğunu kontrol etmek (örn: sıcaklık belli bir seviyeyi geçti mi?).</li>
+                            </ul>
+                        </p>
+                    </div>
+
+                    <div class="bg-green-50 p-6 rounded-lg border border-green-200 mt-6">
+                        <h3 class="text-2xl font-semibold text-green-800 mb-3">Sensörler (Duyargaçlar)</h3>
+                        <p class="text-lg text-gray-700 leading-relaxed">
+                            Fiziksel bir büyüklüğü (ısı, ışık, basınç, ses) algılayıp, bunu elektronik devrenin anlayabileceği bir <strong>elektriksel sinyale (genellikle voltaj)</strong> dönüştüren bileşenlerdir.
+                        </p>
+                        <div class="grid md:grid-cols-2 gap-4 mt-4">
+                            <div class="bg-white p-4 rounded-lg">
+                                <h4 class="text-xl font-semibold text-gray-800 mb-2">Termistör (Isı Sensörü)</h4>
+                                <p class="text-gray-700">Direnci sıcaklığa göre değişir. (NTC: Sıcaklık artınca direnci düşer).</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg">
+                                <h4 class="text-xl font-semibold text-gray-800 mb-2">LDR (Işık Sensörü)</h4>
+                                <p class="text-gray-700">Üzerine düşen ışık miktarına göre direnci değişir (Işık artınca direnci düşer). Sokak lambalarının hava kararınca yanmasını sağlar.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg">
+                                <h4 class="text-xl font-semibold text-gray-800 mb-2">Potansiyometre (Ayar.)</h4>
+                                <p class="text-gray-700">Aslında bir sensör değil, ayarlı dirençtir. Bir milin "konumunu" algılar (Ses açma düğmesi).</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg">
+                                <h4 class="text-xl font-semibold text-gray-800 mb-2">Ultrasonik Sensör</h4>
+                                <p class="text-gray-700">Ses dalgası gönderip yansımasını dinleyerek "mesafeyi" ölçer (Park sensörü).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="dijital-elektronik" class="content-section hidden">
+                <h2 class="text-4xl font-bold text-indigo-700 mb-6">Dijital Elektronik & Mantık Kapıları</h2>
+                <div class="bg-white p-8 rounded-xl shadow-lg space-y-6">
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Elektronik ikiye ayrılır: <strong>Analog</strong> (ses, sıcaklık gibi sürekli değişen sinyaller) ve <strong>Dijital</strong> (sadece iki durumu olan, '1' ve '0', 'Var' veya 'Yok' gibi kesintili sinyaller).
+                    </p>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Tüm modern bilgisayarlar, telefonlar ve akıllı cihazlar dijital elektronik temellidir. Bu sistemlerin "düşünmesini" sağlayan temel yapı taşları ise <strong>Mantık Kapılarıdır</strong>.
+                    </p>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Mantık kapıları, transistörler kullanılarak yapılan ve temel mantıksal kararları (EVET, HAYIR, VE, VEYA) veren devrelerdir. Girdileri '1' (örn: 5 Volt) veya '0' (örn: 0 Volt) olarak alırlar ve kurala göre bir çıktı ('1' veya '0') üretirler.
+                    </p>
+
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-gray-50 p-6 rounded-lg border">
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-3">VE (AND) Kapısı</h3>
+                            <p class="text-gray-700">Çıktının '1' olması için, <strong>tüm</strong> girdilerin '1' olması gerekir. (A <strong>ve</strong> B doğruysa, sonuç doğrudur).</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg border">
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-3">VEYA (OR) Kapısı</h3>
+                            <p class="text-gray-700">Çıktının '1' olması için, girdilerden <strong>en az birinin</strong> '1' olması yeterlidir. (A <strong>veya</strong> B doğruysa, sonuç doğrudur).</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg border">
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-3">DEĞİL (NOT) Kapısı</h3>
+                            <p class="text-gray-700">Girdinin tersini yapar. Girdi '1' ise çıktı '0', girdi '0' ise çıktı '1' olur.</p>
+                        </div>
+                    </div>
+                    <p class="text-lg text-gray-700 leading-relaxed mt-4">
+                        Bu basit kapıların (ve NAND, NOR, XOR gibi türevlerinin) on binlercesi bir araya gelerek hesap makinesi, işlemci gibi karmaşık yapıları oluşturur.
+                    </p>
+                </div>
+            </section>
+
+            <section id="guc-ve-makineler" class="content-section hidden">
+                <h2 class="text-4xl font-bold text-indigo-700 mb-6">Güç, Trafolar ve Motorlar</h2>
+                <div class="bg-white p-8 rounded-xl shadow-lg space-y-6">
+
+                    <div class="bg-gray-50 p-6 rounded-lg border">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-3">Trafolar (Transformatörler)</h3>
+                        <p class="text-lg text-gray-700 leading-relaxed">
+                            Elektromanyetizma prensibiyle (iki bobin arasında manyetik alan aktarımı) çalışan, <strong>sadece AC akımda</strong> voltajı ve akımı değiştirmeye yarayan pasif elemanlardır.
+                            <ul class="list-disc list-inside mt-4 space-y-2 text-gray-700">
+                                <li><strong>Voltaj Yükseltici (Step-up):</strong> Voltajı yükseltir, akımı düşürür (Santrallerden enerji iletimi).</li>
+                                <li><strong>Voltaj Düşürücü (Step-down):</strong> Voltajı düşürür, akımı yükseltir (Ev prizindeki 220V'u, telefon şarjı için 5V'a düşüren adaptörler).</li>
+                            </ul>
+                        </p>
+                    </div>
+
+                    <h3 class="text-2xl font-semibold text-gray-800 mt-8 mb-4">Motorlar</h3>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Elektrik enerjisini (Volt, Amper) alıp, manyetik alanlar aracılığıyla <strong>mekanik harekete (dönme)</strong> çeviren makinelerdir.
+                    </p>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- DC Motor -->
+                        <div class="bg-blue-50 p-6 rounded-lg border border-blue-200">
+                            <h4 class="text-xl font-semibold text-blue-800 mb-2">DC Motorlar</h4>
+                            <p class="text-gray-700">Doğru akımla (pil vb.) çalışırlar. Hızları genellikle uygulanan voltajla, torkları (dönme kuvveti) ise çektikleri akımla orantılıdır.
+                            <br><strong>Kullanım:</strong> Oyuncak arabalar, robotik, drone'lar, araba camı motorları.</p>
+                        </div>
+                        
+                        <!-- AC Motor (Asenkron) -->
+                        <div class="bg-red-50 p-6 rounded-lg border border-red-200">
+                            <h4 class="text-xl font-semibold text-red-800 mb-2">Asenkron (AC) Motorlar</h4>
+                            <p class="text-gray-700">Alternatif akımla (priz, şebeke) çalışırlar. Daha sağlam, basit yapılı ve bakım gerektirmeyen motorlardır. Hızları büyük ölçüde şebeke frekansına (örn: 50 Hz) bağlıdır.
+                            <br><strong>Kullanım:</strong> Çamaşır makinesi, vantilatör, su pompaları, sanayideki büyük makineler.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="uygulama-pcb" class="content-section hidden">
+                <h2 class="text-4xl font-bold text-indigo-700 mb-6">Uygulama: Malzemeler ve PCB</h2>
+                <div class="bg-white p-8 rounded-xl shadow-lg space-y-6">
+
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Elektronik Malzemeler</h3>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-gray-50 p-6 rounded-lg border">
+                            <h4 class="text-xl font-semibold text-gray-700 mb-2">İletkenler</h4>
+                            <p class="text-gray-700">Elektriği çok iyi ileten (düşük dirençli) malzemelerdir. Elektronların serbestçe hareket etmesine izin verirler.
+                            <br><strong>Örnek:</strong> Bakır (kablolar), Altın (konektörler), Alüminyum.</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg border">
+                            <h4 class="text-xl font-semibold text-gray-700 mb-2">Yalıtkanlar</h4>
+                            <p class="text-gray-700">Elektriği neredeyse hiç iletmeyen (çok yüksek dirençli) malzemelerdir. Elektronların hareketini engellerler.
+                            <br><strong>Örnek:</strong> Plastik (kablo kaplaması), Cam, Seramik, Kauçuk.</p>
+                        </div>
+                        <div class="bg-indigo-50 p-6 rounded-lg border border-indigo-200">
+                            <h4 class="text-xl font-semibold text-indigo-800 mb-2">Yarı İletkenler</h4>
+                            <p class="text-gray-700">Elektroniğin temelidir. Normalde yalıtkan gibidirler, ancak belirli koşullar altında (voltaj uygulama, katkılama) iletken hale getirilebilirler. Bu kontrol edilebilirlik, transistörleri mümkün kılar.
+                            <br><strong>Örnek:</strong> Silisyum (CPU, Çipler), Germanyum, Galyum Nitrür (ileri düzey).</p>
+                        </div>
+                    </div>
+
+                    <h3 class="text-2xl font-semibold text-gray-800 mt-8 mb-4">PCB (Printed Circuit Board - Baskılı Devre Kartı)</h3>
+                    <div class="bg-green-50 p-6 rounded-lg border border-green-200">
+                        <h4 class="text-xl font-semibold text-green-800 mb-2">"PCB Geek" Bilgisi</h4>
+                        <p class="text-lg text-gray-700 leading-relaxed">
+                            Cihazların içinde gördüğünüz o yeşil (veya mavi, kırmızı) plakalardır. <strong>"Elektronik bileşenlerin oturduğu apartman"</strong> gibidirler.
+                        </p>
+                        <p class="text-lg text-gray-700 leading-relaxed mt-4">
+                            Görevi, tüm o dirençleri, kondansatörleri, çipleri fiziksel olarak bir arada tutmak ve aralarındaki bağlantıları sağlamaktır. Yalıtkan bir plaka (genellikle fiberglas) üzerine ince <strong>bakır yollar</strong> (kablolar yerine) basılarak oluşturulur.
+                        </p>
+                        <p class="text-lg text-gray-700 leading-relaxed mt-4">
+                            PCB'ler olmasaydı, modern bir telefonun içindeki milyonlarca bağlantıyı kurmak için her yer "kablo spagettisi" olurdu. PCB'ler, devreleri küçük, dayanıklı ve seri üretime uygun hale getirir.
+                        </p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="pano-elemanlari" class="content-section hidden">
+                <h2 class="text-4xl font-bold text-indigo-700 mb-6">Pano Elemanları (Endüstriyel)</h2>
+                <div class="bg-white p-8 rounded-xl shadow-lg space-y-6">
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Bunlar genellikle "elektronik"ten ziyade "elektrik-otomasyon" konularıdır ve büyük güçleri kontrol eden panolarda bulunurlar (Fabrika, bina otomasyonu vb.).
+                    </p>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-gray-50 p-6 rounded-lg border">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Sigortalar ve Şalterler</h3>
+                            <p class="text-gray-700">Devreyi aşırı akıma (kısa devre vb.) karşı korur. Tehlikeli bir akım çekildiğinde devreyi açarak (enerjiyi keserek) yangını veya cihaz hasarını önler.</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg border">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Kontaktörler</h3>
+                            <p class="text-gray-700">Büyük güçlü motorları, ısıtıcıları veya lambaları açıp kapatmak için kullanılan "güçlü" rölelerdir (elektromanyetik anahtarlar). Küçük bir sinyalle (örn: 24V) büyük bir gücü (örn: 380V) kontrol eder.</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg border">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">PLC (Programmable Logic Controller)</h3>
+                            <p class="text-gray-700">Fabrikaların "beyni"dir. Endüstriyel ortamlar için tasarlanmış, dayanıklı bir bilgisayardır. Sensörlerden bilgi alır, programlanan mantığa göre makineleri (motorlar, valfler) çalıştırır.</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg border">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Motor Sürücüler (Inverter)</h3>
+                            <p class="text-gray-700">Özellikle Asenkron (AC) motorların hızını kontrol etmek için kullanılır. Şebekeden aldığı 50 Hz AC'yi önce DC'ye, sonra tekrar istenilen frekansta (örn: 10 Hz veya 60 Hz) AC'ye çevirir. Bu sayede motorun devir hızı ayarlanabilir (frekans arttıkça hız artar).</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="guvenlik-olcum" class="content-section hidden">
+                <h2 class="text-4xl font-bold text-indigo-700 mb-6">Güvenlik ve Ölçü Aletleri</h2>
+                <div class="bg-white p-8 rounded-xl shadow-lg space-y-6">
+
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Elektrik Güvenliği</h3>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Elektronik (düşük voltaj DC) genelde güvenlidir, ancak elektrik (yüksek voltaj AC) <strong>ölümcül olabilir</strong>. Güvenlik mekanizmaları bu yüzden vardır.
+                    </p>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-yellow-50 p-6 rounded-lg border border-yellow-200">
+                            <h4 class="text-xl font-semibold text-yellow-800 mb-2">Topraklama (Grounding)</h4>
+                            <p class="text-gray-700">Cihazların metal gövdelerini (örn: çamaşır makinesi) fiziksel olarak toprağa bağlayan üçüncü bir kablodur. Bir arıza olup faz (enerjili) kablosu gövdeye değerse, o tehlikeli akım sizin üzerinizden değil, topraklama hattı üzerinden toprağa akar ve sigortayı attırır. Hayat kurtarır.</p>
+                        </div>
+                        <div class="bg-red-50 p-6 rounded-lg border border-red-200">
+                            <h4 class="text-xl font-semibold text-red-800 mb-2">Sigorta / Şalter</h4>
+                            <p class="text-gray-700">Devreden "normalden fazla" akım çekilirse (kısa devre vb.) devreyi keserek kabloların yanmasını ve yangını önler. <strong>Cihazı ve tesisatı korur.</strong></p>
+                        </div>
+                        <div class="bg-blue-50 p-6 rounded-lg border border-blue-200">
+                            <h4 class="text-xl font-semibold text-blue-800 mb-2">Kaçak Akım Rölesi (RCD)</h4>
+                            <p class="text-gray-700">Faza giren akımla nötrden dönen akımı karşılaştırır. Arada çok küçük bir fark (kaçak) tespit ederse (örn: akım sizin üzerinizden toprağa akıyorsa), devreyi milisaniyeler içinde keser. <strong>Doğrudan insan hayatını korur.</strong></p>
+                        </div>
+                    </div>
+
+                    <h3 class="text-2xl font-semibold text-gray-800 mt-8 mb-4">Ölçü Aletleri: Multimetre</h3>
+                    <div class="bg-gray-50 p-6 rounded-lg border">
+                        <p class="text-lg text-gray-700 leading-relaxed">
+                            Tüm bu teorik kavramları (Volt, Amper, Ohm) görmek ve ölçmek için <strong>Multimetre (veya Avometre)</strong> kullanırız. Bir devrede sorun olup olmadığını anlamak (arıza tespiti) için en önemli araçtır.
+                        </p>
+                        <ul class="list-disc list-inside mt-4 space-y-2 text-gray-700">
+                            <li><strong>Voltaj Ölçümü (Voltmetre):</strong> Devreye <strong>paralel</strong> bağlanır. İki nokta arasındaki potansiyel farkı (basıncı) ölçer.</li>
+                            <li><strong>Akım Ölçümü (Ampermetre):</strong> Devreye <strong>seri</strong> bağlanır (devreyi kesip araya girmek gerekir). Devreden akan akımı (debiyi) ölçer.</li>
+                            <li><strong>Direnç Ölçümü (Ohmmetre):</strong> Sadece devrede enerji <strong>yokken</strong> ölçüm yapılır. Bileşenin iki ucu arasındaki direnci ölçer.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="soru-cevap" class="content-section hidden">
+                <h2 class="text-4xl font-bold text-indigo-700 mb-6">Soru & Cevap: Günlük Örnekler</h2>
+                <div class="bg-white p-8 rounded-xl shadow-lg space-y-6">
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Teori güzel, peki bu "volt-amper mantığı" günlük hayatta nasıl işliyor?
+                    </p>
+
+                    <div class="bg-blue-50 p-6 rounded-lg border border-blue-200">
+                        <h3 class="text-2xl font-semibold text-blue-800 mb-3">Soru: Bir cep telefonu kaç Volt/Amper çeker?</h3>
+                        <p class="text-lg text-gray-700 leading-relaxed">
+                            <strong>Adaptör (Şarj Cihazı):</strong> Adaptörler prizden 220V AC alır.
+                            <ul class="list-disc list-inside mt-2 space-y-1 text-gray-700">
+                                <li><strong>Normal Şarj:</strong> Bunu <strong>5 Volt DC</strong>'ye düşürür ve telefona <strong>1 veya 2 Amper</strong> akım sağlar. (Güç = 5V x 2A = 10 Watt)</li>
+                                <li><strong>Hızlı Şarj:</strong> Telefon ve adaptör anlaşarak voltajı yükseltir (örn: <strong>9 Volt DC</strong>) ve akımı artırır (örn: <strong>3 Amper</strong>). (Güç = 9V x 3A = 27 Watt). Daha yüksek güç, daha hızlı şarj demektir.</li>
+                            </ul>
+                            <strong>Telefonun Kendisi:</strong> Telefonun içindeki batarya ~3.7V - 4.2V arası çalışır. İşlemci gibi bileşenler ise çok daha düşük voltajlarla (örn: 1.1V) çalışır. Adaptörden gelen 5V veya 9V, telefonun içinde tekrar bu seviyelere düşürülür.
+                        </p>
+                    </div>
+
+                    <div class="bg-green-50 p-6 rounded-lg border border-green-200">
+                        <h3 class="text-2xl font-semibold text-green-800 mb-3">Soru: Bir TV kaç Volt/Amper çeker?</h3>
+                        <p class="text-lg text-gray-700 leading-relaxed">
+                            <strong>Voltaj:</strong> TV doğrudan prize (<strong>220V AC</strong>) takılır.
+                            <br>
+                            <strong>Akım/Güç:</strong> TV'nin gücü (Watt) modeline ve ekran parlaklığına göre değişir. Diyelim ki 110 Watt gücünde bir LED TV'niz var.
+                            <br>
+                            Prizden çekeceği akımı (Amper) hesaplayalım:
+                            <br>
+                            Formül: Güç (P) = Voltaj (V) x Akım (I)  =>  Akım (I) = Güç (P) / Voltaj (V)
+                            <br>
+                            Hesap: Akım = 110 Watt / 220 Volt = <strong>0.5 Amper</strong>.
+                            <br>
+                            Gördüğünüz gibi, TV (0.5A) telefondan (2A) daha az akım çekiyor gibi görünse de, bu "prizden" çekilen akımdır. TV'nin gücü (110W), telefonun gücünden (10W) çok daha fazladır.
+                        </p>
+                    </div>
+
+                    <div class="bg-yellow-50 p-6 rounded-lg border border-yellow-300">
+                        <h3 class="text-2xl font-semibold text-yellow-800 mb-3">Kritik Soru: "20 Volt 3 Amper çok mu az mı?"</h3>
+                        <p class="text-lg text-gray-700 leading-relaxed">
+                            Bu, elektroniğin en önemli mantığıdır: <strong>"Neye göre?"</strong>
+                        </p>
+                        <p class="text-lg text-gray-700 leading-relaxed mt-2">
+                            20 Volt x 3 Amper = <strong>60 Watt</strong> güç demektir.
+                        </p>
+                        <ul class="list-disc list-inside mt-4 space-y-2 text-gray-700">
+                            <li><strong>Bir LED için:</strong> Bir sinyal LED'i (0.06W) için bu <strong>KORKUNÇ</strong> bir güçtür, LED'i anında yakar, patlatır.</li>
+                            <li><strong>Bir Laptop için:</strong> Bu, bir laptop şarj adaptörü için <strong>ÇOK NORMAL</strong> bir değerdir. Birçok laptop 45W - 65W arası güçle şarj olur.</li>
+                            <li><strong>Bir Su Isıtıcısı (Kettle) için:</strong> Bir kettle (2200W) için bu güç <strong>HİÇBİR ŞEYDİR</strong>. Suyu ısıtmaz bile.</li>
+                        </ul>
+                        <p class="text-lg text-gray-700 leading-relaxed font-semibold mt-4">
+                            <strong>Sonuç:</strong> Voltaj ve Akımın "çokluğu" veya "azlığı" tamamen bağlama, yani gücü tüketecek olan cihaza (yüke) bağlıdır. Her cihaz, güvenli çalışması için belirli bir Voltajda ve belirli bir maksimum Akımda çalışmak üzere tasarlanmıştır.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // Tüm içerik bölümlerini ve navigasyon linklerini seç
+        const sections = document.querySelectorAll('.content-section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        // Sayfa yüklendiğinde varsayılan olarak 'giris' bölümünü göster
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('giris', navLinks[0]); // İlk linki aktif olarak başlat
+        });
+
+        // Bölüm gösterme fonksiyonu
+        function showSection(sectionId, clickedLink) {
+            // 1. Tüm bölümleri gizle
+            sections.forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            // 2. Sadece istenen bölümü göster
+            const activeSection = document.getElementById(sectionId);
+            if (activeSection) {
+                activeSection.classList.remove('hidden');
+            }
+
+            // 3. Tüm linklerden 'active-link' stilini kaldır
+            navLinks.forEach(link => {
+                link.classList.remove('active-link');
+            });
+
+            // 4. Sadece tıklanan linke 'active-link' stilini ekle
+            if (clickedLink) {
+                clickedLink.classList.add('active-link');
+            }
+        }
+    </script>
+
+</body>
+</html>
